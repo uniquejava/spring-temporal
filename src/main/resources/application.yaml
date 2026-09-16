@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: spring-temporal
+  main:
+    allow-circular-references: true
+  temporal:
+    namespace: default
+    connection:
+      target: ${TEMPORAL_ADDRESS:127.0.0.1:7233}
+    workers-auto-discovery:
+      packages:
+        - click.yinsb.workflow
+        - click.yinsb.activities
+
+server:
+  port: 9191
+
+management:
+  tracing:
+    sampling:
+      probability: 1.0
